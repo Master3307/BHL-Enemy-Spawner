@@ -9,7 +9,7 @@ using HarmonyLib;
 using UnityEngine;
 
 /// <summary>Opens a list of every enemy in the game. A click puts one next to the player.</summary>
-[BepInPlugin("de.mrkoby07.bhl.enemyspawner", "BHL Enemy Spawner", "0.1.0")]
+[BepInPlugin("de.mrkoby07.bhl.enemyspawner", "BHL Enemy Spawner", "1.0.0")]
 [BepInDependency(Library.Guid)]
 public class EnemyPlugin : BaseUnityPlugin
 {
@@ -62,7 +62,11 @@ public class EnemyPlugin : BaseUnityPlugin
     public bool Spawn(string model)
     {
         var brain = Traverse.Create(FindObjectOfType(AccessTools.TypeByName("MotherBrain_Ground")));
-        if (GameObject.FindObjectsOfType(typeof(Spawned)).Length >= Limit.Value) return false;
+        if (GameObject.FindObjectsOfType(typeof(Spawned)).Length >= Limit.Value)
+        {
+            Logger.LogInfo("Not spawned, because the limit of " + Limit.Value + " is reached: " + model);
+            return false;
+        }
 
         var player = brain.Field("playerTransform").GetValue<Transform>();
         var enemy = (GameObject)Instantiate(Resources.Load("NPCs/" + model), Place(player.position, Distance.Value), Quaternion.Euler(0, UnityEngine.Random.Range(0, 360), 0));
@@ -89,6 +93,7 @@ public class EnemyPlugin : BaseUnityPlugin
         if (!Experience.Value) target.Field("xpvalue").SetValue(0);
         if (Protect.Value && !brain.Field("DB").Field("crazyModeAllowed").GetValue<bool>()) Shelter();
         StartCoroutine(Announce(brain));
+        Logger.LogInfo("Spawned " + model);
         return true;
     }
 
