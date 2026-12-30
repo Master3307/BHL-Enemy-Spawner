@@ -1,0 +1,23 @@
+{
+  "name": "Enemy Spawner",
+  "description": "Puts any enemy or boss next to you. Townspeople are safe from them, unless the game's Crazy Mode is on.",
+  "author": "MrKoby07",
+  "homepage": "https://github.com/Master3307/BHL-Enemy-Spawner",
+  "license": "MIT",
+  "updates": "https://github.com/Master3307/BHL-Enemy-Spawner",
+  "needs": [
+    {
+      "guid": "de.mrkoby07.bhl.library",
+      "name": "Library",
+      "link": "https://github.com/Master3307/BHL-Library"
+    }
+  ],
+  "worksWith": [
+    {
+      "guid": "de.mrkoby07.bhl.creativeworld",
+      "name": "Creative World",
+      "link": "https://github.com/Master3307/BHL-Creative-World",
+      "about": "A place where enemies hurt nobody else."
+    }
+  ]
+}
